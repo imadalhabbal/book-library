@@ -10,3 +10,10 @@
 backend/mvnw
 backend/mvnw.cmd
 backend/.mvn
+
+
+#Frontend
+/forntend/node_modules
+/forntend/dist
+/forntend/dist-ssr
+/forntend/*.local
