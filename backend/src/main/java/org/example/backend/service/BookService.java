@@ -54,7 +54,7 @@ public class BookService {
         book.setCategory(request.category());
         book.setCoverUrl(request.coverUrl());
         book.setTotalCopies(request.totalCopies());
-        book.setAvailableCopies(request.totalCopies());
+        book.setAvailableCopies(request.totalCopies() );
 
         if(request.authorIds() != null){
             book.setAuthors(new HashSet<>(authorRepository.findAllById(request.authorIds())));
@@ -83,7 +83,8 @@ public class BookService {
         book.setPublishedYear(request.publishedYear());
         book.setCategory(request.category());
         book.setCoverUrl(request.coverUrl());
-        book.setTotalCopies(request.totalCopies() - borrowed);
+        book.setTotalCopies(request.totalCopies());                   // users send
+        book.setAvailableCopies(request.totalCopies() - borrowed);
 
         if (request.authorIds() != null) {
             book.setAuthors(new HashSet<>(authorRepository.findAllById(request.authorIds())));
