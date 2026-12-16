@@ -29,7 +29,7 @@ public class GlobalExceptionHandler {
 
         ErrorResponse error = new ErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
-                fieldError.getField() + " : " + fieldError.getDefaultMessage()
+                fieldError.getField() + ": " + fieldError.getDefaultMessage()
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
