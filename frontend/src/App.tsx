@@ -28,12 +28,14 @@ function App() {
   }, [])
 
     const handleDelete = (id: number) => {
+        const safeId = Number(id)
+        if (!Number.isInteger(safeId) || safeId <= 0) return
         if (!confirm('Delete this book?')) return
 
-        fetch(`/api/v1/books/${encodeURIComponent(id)}`, { method: 'DELETE' })
+        fetch(`/api/v1/books/${safeId}`, { method: 'DELETE' })
             .then((res) => {
                 if (!res.ok) throw new Error('HTTP ' + res.status)
-                setBooks(books.filter((b) => b.id !== id))
+                setBooks(books.filter((b) => b.id !== safeId))
             })
             .catch((err: Error) => setError(err.message))
     }
