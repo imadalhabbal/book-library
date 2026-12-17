@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 
 type Book = {
+  coverUrl: string | null
   id: number
   title: string
   isbn: string | null
@@ -51,16 +52,24 @@ function App() {
             <table style={{ borderCollapse: 'collapse', width: '100%', textAlign: 'left' }}>
               <thead>
               <tr>
+                <th align="left">Cover</th>
                 <th align="left">Title</th>
                 <th align="left">ISBN</th>
                 <th align="left">Category</th>
                 <th align="left">Available</th>
-                  <th align="left">Actions</th>
+                <th align="left">Actions</th>
               </tr>
               </thead>
               <tbody>
               {books.map((book) => (
                   <tr key={book.id}>
+                      <td>
+                          {book.coverUrl ? (
+                              <img src={book.coverUrl} alt={book.title} width={50} />
+                          ) : (
+                              <span>📕</span>
+                          )}
+                      </td>
                     <td>{book.title}</td>
                     <td>{book.isbn ?? '-'}</td>
                     <td>{book.category ?? '-'}</td>
