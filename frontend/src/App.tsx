@@ -30,14 +30,13 @@ function App() {
     const handleDelete = (id: number) => {
         if (!confirm('Delete this book?')) return
 
-        fetch(`/api/v1/books/${id}`, { method: 'DELETE' })
+        fetch(`/api/v1/books/${encodeURIComponent(id)}`, { method: 'DELETE' })
             .then((res) => {
                 if (!res.ok) throw new Error('HTTP ' + res.status)
                 setBooks(books.filter((b) => b.id !== id))
             })
             .catch((err: Error) => setError(err.message))
     }
-
   if (loading) return <p>Loading...</p>
   if (error) return <p>Error: {error}</p>
 
