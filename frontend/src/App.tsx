@@ -27,6 +27,17 @@ function App() {
         .finally(() => setLoading(false))
   }, [])
 
+    const handleDelete = (id: number) => {
+        if (!confirm('Delete this book?')) return
+
+        fetch(`/api/v1/books/${id}`, { method: 'DELETE' })
+            .then((res) => {
+                if (!res.ok) throw new Error('HTTP ' + res.status)
+                setBooks(books.filter((b) => b.id !== id))
+            })
+            .catch((err: Error) => setError(err.message))
+    }
+
   if (loading) return <p>Loading...</p>
   if (error) return <p>Error: {error}</p>
 
@@ -43,6 +54,7 @@ function App() {
                 <th align="left">ISBN</th>
                 <th align="left">Category</th>
                 <th align="left">Available</th>
+                  <th align="left">Actions</th>
               </tr>
               </thead>
               <tbody>
@@ -52,6 +64,7 @@ function App() {
                     <td>{book.isbn ?? '-'}</td>
                     <td>{book.category ?? '-'}</td>
                     <td>{book.availableCopies} / {book.totalCopies}</td>
+                      <td><button onClick={() => handleDelete(book.id)}>Delete</button></td>
                   </tr>
               ))}
               </tbody>
