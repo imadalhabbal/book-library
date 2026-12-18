@@ -53,7 +53,7 @@ public class AuthorService {
     private Author getAuthor(Long id){
         return authorRepository.findById(id)
                 .orElseThrow(()-> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Author not found" +id));
+                HttpStatus.NOT_FOUND, "Author not found: " + id));
     }
 
 
